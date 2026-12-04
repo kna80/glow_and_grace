@@ -1,6 +1,6 @@
 ActiveAdmin.register Product do
   permit_params :image, :name, :description, :price,
-                :stock_quantity, :category_id, :active
+                :stock_quantity, :category_id, :active, ingredient_ids: []
 
   menu priority: 3
 
@@ -26,6 +26,7 @@ ActiveAdmin.register Product do
       f.input :name
       f.input :description
       f.input :category
+      f.input :ingredients, as: :check_boxes
       f.input :image, as: :file
       f.input :price
       f.input :stock_quantity

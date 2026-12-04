@@ -20,6 +20,8 @@ class Product < ApplicationRecord
     attachable.variant :large, resize_to_limit: [800, 800]
   end
   belongs_to :category
+  has_many :product_ingredients, dependent: :destroy
+  has_many :ingredients, through: :product_ingredients
 
   validates :name, presence: true,
                    length: { minimum: 2, maximum: 150 }

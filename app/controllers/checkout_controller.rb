@@ -1,5 +1,5 @@
 class CheckoutController < ApplicationController
-  before_action :load_cart, only: [:new, :create]
+  before_action :load_cart, only: [ :new, :create ]
 
   def new
     if @cart_items.empty?

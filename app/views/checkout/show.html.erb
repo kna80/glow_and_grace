@@ -71,7 +71,20 @@
       </div>
     </div>
 
-    <p>Demo order only. No payment has been collected.</p>
+    <p>
+      <strong>Payment Status:</strong>
+      <%= (@order.payment_status || "unpaid").capitalize %>
+    </p>
+
+    <% if @order.payment_status == "paid" %>
+      <p>Payment successfully completed in Stripe test mode.</p>
+    <% else %>
+      <%= button_to "Pay Now with Stripe",
+                    pay_order_path(@order),
+                    method: :post,
+                    class: "invoice-button",
+                    form: { data: { turbo: false } } %>
+    <% end %>
 
     <%= link_to "Continue Shopping",
                 root_path,

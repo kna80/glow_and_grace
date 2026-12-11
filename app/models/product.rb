@@ -1,5 +1,4 @@
 class Product < ApplicationRecord
-
   validate :acceptable_image
 
   def acceptable_image
@@ -16,8 +15,8 @@ class Product < ApplicationRecord
 
 
   has_one_attached :image do |attachable|
-    attachable.variant :thumbnail, resize_to_limit: [300, 300]
-    attachable.variant :large, resize_to_limit: [800, 800]
+    attachable.variant :thumbnail, resize_to_limit: [ 300, 300 ]
+    attachable.variant :large, resize_to_limit: [ 800, 800 ]
   end
   belongs_to :category
   has_many :product_ingredients, dependent: :destroy
@@ -37,7 +36,7 @@ class Product < ApplicationRecord
                                greater_than_or_equal_to: 0
                              }
 
-  validates :active, inclusion: { in: [true, false] }
+  validates :active, inclusion: { in: [ true, false ] }
 
   def self.ransackable_attributes(auth_object = nil)
     %w[id name description price stock_quantity category_id active created_at updated_at]

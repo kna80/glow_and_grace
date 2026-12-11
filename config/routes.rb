@@ -7,8 +7,8 @@ get "/contact", to: "pages#show", defaults: { slug: "contact" }, as: :contact
 
   root "products#index"
 
-  resources :products, only: [:index, :show]
-  resources :categories, only: [:index, :show]
+  resources :products, only: [ :index, :show ]
+  resources :categories, only: [ :index, :show ]
 
   # Shopping Cart
   get "/cart", to: "cart#index", as: :cart
@@ -17,6 +17,9 @@ get "/contact", to: "pages#show", defaults: { slug: "contact" }, as: :contact
   delete "/cart/remove", to: "cart#remove", as: :remove_from_cart
 
   # Checkout
+  post "/orders/:id/pay", to: "payments#create", as: :pay_order
+  get "/orders/:id/payment/success", to: "payments#success", as: :payment_success
+  get "/orders/:id/payment/cancel", to: "payments#cancel", as: :payment_cancel
   get "/checkout", to: "checkout#new", as: :checkout
   post "/checkout", to: "checkout#create", as: :place_order
   get "/orders/:id/confirmation",

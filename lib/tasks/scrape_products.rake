@@ -15,7 +15,7 @@ namespace :products do
     FileUtils.mkdir_p(Rails.root.join("db/data"))
 
     CSV.open(Rails.root.join("db/data/scraped_products.csv"), "w") do |csv|
-      csv << ["Name", "Price", "Source"]
+      csv << [ "Name", "Price", "Source" ]
 
       products.each do |product|
         name = product.at_css(".woocommerce-loop-product__title")&.text&.strip
@@ -23,7 +23,7 @@ namespace :products do
 
         next if name.blank? || price.blank?
 
-        csv << [name, price, url]
+        csv << [ name, price, url ]
         puts "Scraped: #{name} | #{price}"
       end
     end

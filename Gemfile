@@ -62,3 +62,5 @@ gem "sassc-rails"
 gem "kaminari", "~> 1.3"
 
 gem "minitest", "~> 5.25"
+
+gem "stripe", "~> 21.1"
